@@ -1,6 +1,6 @@
 # Deployment
 
-> Nothing is out yet. Every Orbyn app is still being built, and `orbyn.dev` is a pre-launch static site.
+> `githubrecap.orbyn.dev` (`orbyn-dev/orbyn-recap`) is live in production; the other Orbyn apps are still in active development and staging, and `orbyn.dev` is a static site.
 
 `orbyn.dev` is a zero-dependency Node (`>=22`, `"type": "module"`) static site. It can be deployed either to **Cloudflare Workers Static Assets** (`wrangler.jsonc`) or on a **single Docker host behind a Cloudflare Tunnel** (`compose.yaml`, `deploy/`, `scripts/deploy.sh`).
 
@@ -165,17 +165,17 @@ curl -fsS "http://127.0.0.1:${WEB_PORT:-8080}/version.txt"  # returns $GIT_SHA
 
 ## Orbyn product-line domain map (1-to-1)
 
-Every Orbyn app is still being built; nothing is out yet. Each public domain maps 1-to-1 to its owning repository/component:
+`githubrecap.orbyn.dev` (`orbyn-dev/orbyn-recap`) is live in production; the other Orbyn apps are in active development and staging. Each public domain maps 1-to-1 to its owning repository:
 
-| Domain | Repository / Component | Role |
+| Domain | Repository | Role |
 | --- | --- | --- |
 | `orbyn.dev` | `orbyn-dev/orbyn.dev` | Root marketing and product-line landing site |
 | `doc.orbyn.dev` | `orbyn-dev/orbyn-doc` | Public product-line documentation hub |
 | `api.orbyn.dev` + `log.orbyn.dev` | `orbyn-dev/orbyn-engine` | Shared backend, OPAQUE auth, sync, keychain, and keyservice |
-| `account.orbyn.dev` | Orbyn Account web portal | Sign-up, sign-in, 2FA, devices, and connected apps |
+| `account.orbyn.dev` | `orbyn-dev/orbyn-account` | Orbyn Account web portal (sign-up, sign-in, 2FA, devices, connected apps) |
 | `engineer.orbyn.dev` | `orbyn-dev/orbyn-engineering` | Orbyn Engineering |
 | `compute.orbyn.dev` | `orbyn-dev/orbyn-compute` | Orbyn Compute |
 | `planner.orbyn.dev` | `orbyn-dev/orbyn-planner` | Orbyn Planner |
 | `notes.orbyn.dev` | `orbyn-dev/orbyn-notes` | Orbyn Notes |
-| `githubrecap.orbyn.dev` | `orbyn-dev/orbyn-recap` | Orbyn GitHub Recap |
+| `githubrecap.orbyn.dev` | `orbyn-dev/orbyn-recap` | Orbyn GitHub Recap (live in production) |
 | `designs.orbyn.dev` | `orbyn-dev/orbyn-designs` | **For engineers and contributors working on Orbyn products only** — not for third-party or unrelated products; the Orbyn name, logos, and design assets are for Orbyn products only |

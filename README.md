@@ -62,19 +62,19 @@ To use Cloudflare Workers instead: `npx wrangler deploy`.
 
 ## Product line & domains
 
-Nothing is out yet. Every app is still being built.
+`githubrecap.orbyn.dev` (`orbyn-dev/orbyn-recap`) is live in production; the other Orbyn apps are in active development and staging.
 
-| Domain | Repository / Component | Role |
+| Domain | Repository | Role |
 | --- | --- | --- |
 | `orbyn.dev` | `orbyn-dev/orbyn.dev` | Root marketing & product-line landing site |
 | `doc.orbyn.dev` | `orbyn-dev/orbyn-doc` | Public product-line documentation hub |
 | `api.orbyn.dev` + `log.orbyn.dev` | `orbyn-dev/orbyn-engine` | Shared backend, OPAQUE auth, sync, keychain, keyservice |
-| `account.orbyn.dev` | Orbyn Account web portal | Sign-up, sign-in, 2FA, devices, connected apps |
+| `account.orbyn.dev` | `orbyn-dev/orbyn-account` | Orbyn Account web portal (sign-up, sign-in, 2FA, devices, connected apps) |
 | `engineer.orbyn.dev` | `orbyn-dev/orbyn-engineering` | Orbyn Engineering |
 | `compute.orbyn.dev` | `orbyn-dev/orbyn-compute` | Orbyn Compute |
 | `planner.orbyn.dev` | `orbyn-dev/orbyn-planner` | Orbyn Planner |
 | `notes.orbyn.dev` | `orbyn-dev/orbyn-notes` | Orbyn Notes |
-| `githubrecap.orbyn.dev` | `orbyn-dev/orbyn-recap` | Orbyn GitHub Recap |
+| `githubrecap.orbyn.dev` | `orbyn-dev/orbyn-recap` | Orbyn GitHub Recap (live in production) |
 | `designs.orbyn.dev` | `orbyn-dev/orbyn-designs` | For engineers working on Orbyn products only (not for third parties) |
 
 ## Licence
