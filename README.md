@@ -19,6 +19,7 @@ removed here; its code stays in the Git history.
 | `scripts/deploy.sh` | Deploys on one Docker host and removes the old app's data |
 | `compose.yaml`, `deploy/` | The nginx image and the Cloudflare tunnel |
 | `wrangler.jsonc` | The same site on Cloudflare Workers static assets |
+| `docs/deployment.md` | Deployment guide (Workers, Docker + Tunnel) and domain map |
 
 The pages follow the internal designs; their copy lives in `scripts/build-site.mjs`.
 The product previews are early designs shown in iframes. To update them, download
@@ -36,6 +37,8 @@ node scripts/build-site.mjs --check
 ```
 
 ## Deploy
+
+See [docs/deployment.md](docs/deployment.md) for the full deployment, rollback, and verification guide.
 
 On the Docker host, with `.env` copied from `.env.example` and filled in:
 
@@ -56,6 +59,23 @@ The Cloudflare tunnel's public hostname for orbyn.dev should point at
 `http://web:8080`; `http://gateway:8081`, the old app's route, keeps working too.
 
 To use Cloudflare Workers instead: `npx wrangler deploy`.
+
+## Product line & domains
+
+Nothing is out yet. Every app is still being built.
+
+| Domain | Repository / Component | Role |
+| --- | --- | --- |
+| `orbyn.dev` | `orbyn-dev/orbyn.dev` | Root marketing & product-line landing site |
+| `doc.orbyn.dev` | `orbyn-dev/orbyn-doc` | Public product-line documentation hub |
+| `api.orbyn.dev` + `log.orbyn.dev` | `orbyn-dev/orbyn-engine` | Shared backend, OPAQUE auth, sync, keychain, keyservice |
+| `account.orbyn.dev` | Orbyn Account web portal | Sign-up, sign-in, 2FA, devices, connected apps |
+| `engineer.orbyn.dev` | `orbyn-dev/orbyn-engineering` | Orbyn Engineering |
+| `compute.orbyn.dev` | `orbyn-dev/orbyn-compute` | Orbyn Compute |
+| `planner.orbyn.dev` | `orbyn-dev/orbyn-planner` | Orbyn Planner |
+| `notes.orbyn.dev` | `orbyn-dev/orbyn-notes` | Orbyn Notes |
+| `githubrecap.orbyn.dev` | `orbyn-dev/orbyn-recap` | Orbyn GitHub Recap |
+| `designs.orbyn.dev` | `orbyn-dev/orbyn-designs` | For engineers working on Orbyn products only (not for third parties) |
 
 ## Licence
 
