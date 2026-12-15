@@ -1,10 +1,7 @@
 # orbyn.dev
 
-The home of the Orbyn product line: Orbyn Planner, Notes, Studio and Engineering.
-Nothing is out yet. Every app is still being built, and the site says so.
-
-This repository used to hold the original Orbyn planner app. That app has been
-removed here; its code stays in the Git history.
+The home of Orbyn Engineer and Orbyn Compute.
+Each product has a page with a link to its public repository.
 
 ## What is here
 
@@ -12,20 +9,33 @@ removed here; its code stays in the Git history.
 | --- | --- |
 | `site/src/` | The stylesheet and the one small script every page loads |
 | `site/fonts/` | Geist and JetBrains Mono, self-hosted (SIL Open Font License) |
-| `site/public/` | Files copied as they are: favicon and Cloudflare `_headers` |
-| `site/previews/` | Product previews from the internal designs, made CSP-safe by `scripts/import-previews.mjs` |
+| `site/public/` | Static files including the app screenshots, release lookup and Cloudflare headers |
 | `scripts/build-site.mjs` | Builds every page into `dist/` and checks links and wording |
 | `scripts/serve-site.mjs` | Serves `dist/` locally the way production does |
 | `scripts/deploy.sh` | Deploys on one Docker host and removes the old app's data |
 | `compose.yaml`, `deploy/` | The nginx image and the Cloudflare tunnel |
 | `wrangler.jsonc` | The same site on Cloudflare Workers static assets |
 
-The pages follow the internal designs; their copy lives in `scripts/build-site.mjs`.
-The product previews are early designs shown in iframes. To update them, download
-the design's `previews/` folder and run `node scripts/import-previews.mjs <folder>`:
-it moves styles and scripts into files and points fonts at `/fonts`, so the
-previews run under the same Content-Security-Policy as the pages.
-No dependencies: Node 22 builds it.
+The design adapts the internal home and catalog frames (70577557, `#home`
+and `#apps`) for the two desktop apps. The copy lives in
+`scripts/build-site.mjs`. The build uses Node 22 with no dependencies.
+
+The build writes canonical links, social preview metadata, JSON-LD, `robots.txt`
+and `sitemap.xml` for the production origin. The error page stays out of the sitemap.
+The product screenshots link to the original captures without JavaScript.
+Scroll-linked motion and pointer tilt respect the visitor’s reduced-motion setting.
+
+## Desktop downloads
+
+The downloads page checks the latest public GitHub release of `orbyn-dev/orbyn-engineering`
+and `orbyn-dev/orbyn-compute` when a visitor opens it. Publishing a stable release
+with a DMG, NSIS `-setup.exe`, MSI, AppImage or DEB makes that installer appear
+without a site rebuild. Both release pages stay linked if the API is unavailable.
+The nginx and Cloudflare policies allow only these two external API endpoints.
+
+The icons come from each app’s Tauri bundle. The unedited screenshots show the
+Engineer approval fixture (`fe70188`) and Compute’s This Machine demo (`bcc762f`)
+in light, dark and dim modes.
 
 ## Work on it
 
@@ -33,6 +43,7 @@ No dependencies: Node 22 builds it.
 node scripts/build-site.mjs        # build into dist/
 node scripts/serve-site.mjs 4321   # open http://localhost:4321
 node scripts/build-site.mjs --check
+node --test scripts/*.test.mjs
 ```
 
 ## Deploy

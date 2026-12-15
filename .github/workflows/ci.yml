@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --test scripts/downloads.test.mjs scripts/seo.test.mjs
       - run: node scripts/build-site.mjs --check
       - name: Check the deploy script
         run: |

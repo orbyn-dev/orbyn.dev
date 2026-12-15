@@ -2,7 +2,7 @@
 FROM node:22-alpine AS build
 ARG GIT_SHA=dev
 WORKDIR /src
-COPY scripts/build-site.mjs scripts/
+COPY scripts/build-site.mjs scripts/check-products.mjs scripts/seo.mjs scripts/
 COPY site site
 # _headers is for Cloudflare Workers; nginx.conf sends the same headers.
 RUN node scripts/build-site.mjs && rm dist/_headers && echo "$GIT_SHA" > dist/version.txt
