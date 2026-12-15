@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Serves dist/ locally the way production does: folders map to index.html,
-// /booking/* answers with booking/404.html, anything else missing with 404.html.
+// Serves dist/ locally the way production does: folders map to index.html. Missing routes use 404.html.
 //   node scripts/serve-site.mjs [port]
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -9,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 const port = Number(process.argv[2] || process.env.PORT || 4321);
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
+const TYPES = { ".xml": "application/xml; charset=utf-8", ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
 
 async function file(p) {
   try { const s = await stat(p); return s.isDirectory() ? file(join(p, "index.html")) : p; } catch { return null; }
@@ -17,13 +16,13 @@ async function file(p) {
 
 createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
-  const slash = path.match(/^(\/(?:apps|download|pricing|security|planner|notes|studio|engineering))\/$/);
+  const slash = path.match(/^(\/(?:engineering|compute|download))\/$/);
   if (slash) { res.writeHead(301, { Location: slash[1] }); return res.end(); }
   let found = path.startsWith("/_headers") ? null : await file(join(dist, path));
   let status = 200;
   if (!found) {
     status = 404;
-    found = /^\/booking(\/|$)/.test(path) ? join(dist, "booking/404.html") : join(dist, "404.html");
+    found = join(dist, "404.html");
   }
   try {
     const data = await readFile(found);
