@@ -46,6 +46,14 @@ node scripts/build-site.mjs --check
 node --test scripts/*.test.mjs
 ```
 
+## Pull request checks
+
+CI uses GitHub-hosted runners. The repository Actions policy for
+`.github/workflows/cla.yml` allows `pull_request_target` and `issue_comment`
+only for that file. Keep it scoped to the pinned agreement workflow, which
+reads pull request metadata and never runs code from the pull request.
+If the file moves, update the policy path so GitHub can start the CLA check.
+
 ## Deploy
 
 On the Docker host, with `.env` copied from `.env.example` and filled in:
